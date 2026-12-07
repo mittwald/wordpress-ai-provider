@@ -170,7 +170,7 @@ class MittwaldModelMetadataDirectory extends AbstractOpenAiCompatibleModelMetada
 					$modelId = $modelData['id'];
 					switch ( $modelId ) {
 						case 'gpt-oss-120b':
-						case 'Kolibri-1':
+						case 'Kolibri-1.1':
 						case 'Qwen3.5-0.8B':
 							$modelCaps    = $gptCapabilities;
 							$modelOptions = $gptOptions;
