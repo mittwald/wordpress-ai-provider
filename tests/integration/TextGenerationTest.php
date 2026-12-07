@@ -69,7 +69,7 @@ final class TextGenerationTest extends IntegrationTestCase {
 		'Qwen3.8-27B-NVFP4',
 		'Ministral-3-14B-Instruct-2512',
 		'Qwen3.5-0.8B',
-		'Kolibri-1',
+		'Kolibri-1.1',
 		'DeepSeek-V4.1-Flash-1017',
 	);
 
@@ -106,12 +106,13 @@ final class TextGenerationTest extends IntegrationTestCase {
 	}
 
 	/**
-	 * Kolibri-1 answers a plain prompt.
+	 * Kolibri-1.1 answers a plain prompt.
 	 *
-	 * Thinking is switched off via the documented `chat_template_kwargs` knob so
-	 * the small budget is not consumed by a reasoning block.
+	 * Thinking is on by default on this model and is switched off via the
+	 * documented `chat_template_kwargs` knob so the small budget is not
+	 * consumed by a reasoning block.
 	 */
-	public function test_kolibri_1_produces_text(): void {
+	public function test_kolibri_1_1_produces_text(): void {
 		$config = new ModelConfig();
 		$config->setMaxTokens( 4096 );
 		$config->setTemperature( 1.0 );
@@ -121,14 +122,14 @@ final class TextGenerationTest extends IntegrationTestCase {
 			)
 		);
 
-		$model = $this->model( 'Kolibri-1', $config );
+		$model = $this->model( 'Kolibri-1.1', $config );
 		$this->assertInstanceOf( MittwaldTextGenerationModel::class, $model );
 
 		$result = $model->generateTextResult(
 			$this->user_prompt( 'Reply with exactly the word: pong' )
 		);
 
-		$this->assertSame( 'Kolibri-1', $result->getModelMetadata()->getId() );
+		$this->assertSame( 'Kolibri-1.1', $result->getModelMetadata()->getId() );
 		$this->assertNotSame( '', trim( $this->text_of( $result ) ) );
 	}
 

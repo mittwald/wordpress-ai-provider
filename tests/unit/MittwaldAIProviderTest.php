@@ -175,7 +175,7 @@ final class MittwaldAIProviderTest extends TestCase {
 	public static function provide_text_generation_models(): array {
 		return array(
 			array( 'gpt-oss-120b' ),
-			array( 'Kolibri-1' ),
+			array( 'Kolibri-1.1' ),
 			array( 'Qwen3.5-0.8B' ),
 			array( 'DeepSeek-V4.1-Flash-1017' ),
 			array( 'Ministral-3-14B-Instruct-2512' ),
