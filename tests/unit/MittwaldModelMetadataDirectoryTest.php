@@ -205,6 +205,7 @@ final class MittwaldModelMetadataDirectoryTest extends TestCase {
 			array( 'Qwen3.5-122B-A10B-FP8' ),
 			array( 'Qwen3.6-35B-A3B-FP8' ),
 			array( 'Qwen3.8-27B-NVFP4' ),
+			array( 'Qwen4-35B-A3B-NVFP4' ),
 		);
 	}
 
@@ -537,6 +538,7 @@ final class MittwaldModelMetadataDirectoryTest extends TestCase {
 			array( 'Qwen3-VL-Reranker-2B' ),
 			array( 'whisper-large-v3-turbo' ),
 			array( 'cohere-transcribe-03-2026' ),
+			array( 'cohere-transcribe-2.0' ),
 			array( 'some-model-released-tomorrow' ),
 		);
 	}
@@ -600,6 +602,7 @@ final class MittwaldModelMetadataDirectoryTest extends TestCase {
 			'Qwen3.5-122B-A10B-FP8',
 			'Qwen3.6-35B-A3B-FP8',
 			'Qwen3.8-27B-NVFP4',
+			'Qwen4-35B-A3B-NVFP4',
 		);
 
 		$vision_models = array(
@@ -608,6 +611,7 @@ final class MittwaldModelMetadataDirectoryTest extends TestCase {
 			'Qwen3.5-122B-A10B-FP8',
 			'Qwen3.6-35B-A3B-FP8',
 			'Qwen3.8-27B-NVFP4',
+			'Qwen4-35B-A3B-NVFP4',
 		);
 
 		return array(
