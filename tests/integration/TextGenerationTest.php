@@ -71,6 +71,7 @@ final class TextGenerationTest extends IntegrationTestCase {
 		'Qwen3.5-0.8B',
 		'Kolibri-1.1',
 		'DeepSeek-V4.1-Flash-1017',
+		'Qwen4-35B-A3B-NVFP4',
 	);
 
 	/**
@@ -151,6 +152,35 @@ final class TextGenerationTest extends IntegrationTestCase {
 		);
 
 		$this->assertSame( 'DeepSeek-V4.1-Flash-1017', $result->getModelMetadata()->getId() );
+		$this->assertNotSame( '', trim( $this->text_of( $result ) ) );
+	}
+
+	/**
+	 * Qwen4-35B-A3B-NVFP4 answers a plain prompt.
+	 *
+	 * Thinking mode is on by default at reasoning depth `high`, so it is
+	 * switched off via the documented `chat_template_kwargs` knob (the
+	 * non-thinking mode the model documentation recommends for image
+	 * description and short answers) to keep the small budget from being
+	 * consumed by a reasoning block.
+	 */
+	public function test_qwen4_35b_a3b_nvfp4_produces_text(): void {
+		$config = new ModelConfig();
+		$config->setMaxTokens( 4096 );
+		$config->setCustomOptions(
+			array(
+				'chat_template_kwargs' => array( 'reasoning_effort' => 'none' ),
+			)
+		);
+
+		$model = $this->model( 'Qwen4-35B-A3B-NVFP4', $config );
+		$this->assertInstanceOf( MittwaldTextGenerationModel::class, $model );
+
+		$result = $model->generateTextResult(
+			$this->user_prompt( 'Reply with exactly the word: pong' )
+		);
+
+		$this->assertSame( 'Qwen4-35B-A3B-NVFP4', $result->getModelMetadata()->getId() );
 		$this->assertNotSame( '', trim( $this->text_of( $result ) ) );
 	}
 

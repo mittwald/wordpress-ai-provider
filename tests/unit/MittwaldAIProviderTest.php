@@ -182,6 +182,7 @@ final class MittwaldAIProviderTest extends TestCase {
 			array( 'Qwen3.5-122B-A10B-FP8' ),
 			array( 'Qwen3.6-35B-A3B-FP8' ),
 			array( 'Qwen3.8-27B-NVFP4' ),
+			array( 'Qwen4-35B-A3B-NVFP4' ),
 			array( 'GLM-OCR' ),
 		);
 	}

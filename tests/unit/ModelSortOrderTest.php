@@ -102,6 +102,7 @@ final class ModelSortOrderTest extends TestCase {
 			'Qwen3.5-122B-A10B-FP8',
 			'Qwen3.6-35B-A3B-FP8',
 			'Qwen3.8-27B-NVFP4',
+			'Qwen4-35B-A3B-NVFP4',
 			'Kolibri-1.1',
 			'DeepSeek-V4.1-Flash-1017',
 			'GLM-OCR',
@@ -138,7 +139,9 @@ final class ModelSortOrderTest extends TestCase {
 				'Qwen3.5-122B-A10B-FP8',
 				'Qwen3.6-35B-A3B-FP8',
 				'Qwen3.8-27B-NVFP4',
+				'Qwen4-35B-A3B-NVFP4',
 				'cohere-transcribe-03-2026',
+				'cohere-transcribe-2.0',
 				'whisper-large-v3-turbo',
 			),
 			$sorted

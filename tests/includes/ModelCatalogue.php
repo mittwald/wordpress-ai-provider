@@ -20,7 +20,7 @@ use Mittwald\AiProvider\MittwaldModelMetadataDirectory;
  *
  * https://developer.mittwald.de/docs/v2/platform/aihosting/models/
  *
- * Last synchronised: 2026-12-07. Re-fetch the table before trusting a run.
+ * Last synchronised: 2026-12-14. Re-fetch the table before trusting a run.
  *
  * @see \Mittwald\AiProvider\Tests\Unit\ModelCatalogueTest
  */
@@ -38,6 +38,7 @@ final class ModelCatalogue {
 		'Qwen3.5-122B-A10B-FP8',
 		'Qwen3.6-35B-A3B-FP8',
 		'Qwen3.8-27B-NVFP4',
+		'Qwen4-35B-A3B-NVFP4',
 		'Kolibri-1.1',
 		'DeepSeek-V4.1-Flash-1017',
 		'GLM-OCR',
@@ -45,6 +46,7 @@ final class ModelCatalogue {
 		'Qwen3-VL-Reranker-2B',
 		'whisper-large-v3-turbo',
 		'cohere-transcribe-03-2026',
+		'cohere-transcribe-2.0',
 		'Qwen3-TTS-12Hz-1.7B-CustomVoice',
 	);
 
@@ -77,6 +79,7 @@ final class ModelCatalogue {
 		'Qwen3-VL-Reranker-2B',
 		'whisper-large-v3-turbo',
 		'cohere-transcribe-03-2026',
+		'cohere-transcribe-2.0',
 	);
 
 	/**

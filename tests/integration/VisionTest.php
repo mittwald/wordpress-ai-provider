@@ -47,6 +47,7 @@ final class VisionTest extends IntegrationTestCase {
 		'Qwen3.8-27B-NVFP4',
 		'Ministral-3-14B-Instruct-2512',
 		'DeepSeek-V4.1-Flash-1017',
+		'Qwen4-35B-A3B-NVFP4',
 	);
 
 	/**
@@ -147,6 +148,43 @@ final class VisionTest extends IntegrationTestCase {
 			'/red|rot/',
 			$text,
 			'DeepSeek-V4.1-Flash-1017 should notice that the circle is red. Got: ' . $answer
+		);
+	}
+
+	/**
+	 * Qwen4-35B-A3B-NVFP4 reads an image.
+	 *
+	 * Thinking mode is on by default; the model documentation recommends
+	 * switching it off for plain image description, so the documented
+	 * `chat_template_kwargs` knob keeps the small budget from being consumed
+	 * by a reasoning block.
+	 */
+	public function test_qwen4_35b_a3b_nvfp4_can_read_an_image(): void {
+		$config = new ModelConfig();
+		$config->setMaxTokens( 4096 );
+		$config->setCustomOptions(
+			array(
+				'chat_template_kwargs' => array( 'reasoning_effort' => 'none' ),
+			)
+		);
+
+		$model = $this->model( 'Qwen4-35B-A3B-NVFP4', $config );
+		$this->assertInstanceOf( MittwaldTextGenerationModel::class, $model );
+
+		$result = $model->generateTextResult(
+			$this->image_prompt(
+				'What shape and colour is the object in this image? Answer in a few words.',
+				'red-circle.png'
+			)
+		);
+
+		$answer = $this->text_of( $result );
+		$text   = strtolower( $answer );
+
+		$this->assertMatchesRegularExpression(
+			'/red|rot/',
+			$text,
+			'Qwen4-35B-A3B-NVFP4 should notice that the circle is red. Got: ' . $answer
 		);
 	}
 
