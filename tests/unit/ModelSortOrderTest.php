@@ -104,10 +104,11 @@ final class ModelSortOrderTest extends TestCase {
 			'Qwen3.8-27B-NVFP4',
 			'Qwen4-35B-A3B-NVFP4',
 			'Kolibri-1.1',
-			'DeepSeek-V4.1-Flash-1017',
+			'DeepSeek-V4.1-Flash-1214',
 			'GLM-OCR',
 			'Qwen3-Embedding-8B',
 			'Qwen3-TTS-12Hz-1.7B-CustomVoice',
+			'Clef-2',
 		);
 
 		$forwards  = $this->sorted( $model_ids );
@@ -128,7 +129,8 @@ final class ModelSortOrderTest extends TestCase {
 		$this->assertSame(
 			array(
 				'gpt-oss-120b',
-				'DeepSeek-V4.1-Flash-1017',
+				'Clef-2',
+				'DeepSeek-V4.1-Flash-1214',
 				'GLM-OCR',
 				'Kolibri-1.1',
 				'Ministral-3-14B-Instruct-2512',
