@@ -20,7 +20,7 @@ use Mittwald\AiProvider\MittwaldModelMetadataDirectory;
  *
  * https://developer.mittwald.de/docs/v2/platform/aihosting/models/
  *
- * Last synchronised: 2026-12-14. Re-fetch the table before trusting a run.
+ * Last synchronised: 2026-12-21. Re-fetch the table before trusting a run.
  *
  * @see \Mittwald\AiProvider\Tests\Unit\ModelCatalogueTest
  */
@@ -40,7 +40,7 @@ final class ModelCatalogue {
 		'Qwen3.8-27B-NVFP4',
 		'Qwen4-35B-A3B-NVFP4',
 		'Kolibri-1.1',
-		'DeepSeek-V4.1-Flash-1017',
+		'DeepSeek-V4.1-Flash-1214',
 		'GLM-OCR',
 		'Qwen3-Embedding-8B',
 		'Qwen3-VL-Reranker-2B',
@@ -48,6 +48,7 @@ final class ModelCatalogue {
 		'cohere-transcribe-03-2026',
 		'cohere-transcribe-2.0',
 		'Qwen3-TTS-12Hz-1.7B-CustomVoice',
+		'Clef-2',
 	);
 
 	/**
@@ -64,14 +65,15 @@ final class ModelCatalogue {
 		'Qwen3-Coder-30B-Instruct',
 		'Qwen3-VL-Reranker',
 		'Kolibri-1',
+		'DeepSeek-V4.1-Flash-1017',
 	);
 
 	/**
 	 * Currently offered models the plugin deliberately exposes no capability for.
 	 *
-	 * These are operation types the plugin does not implement yet — reranking
-	 * and speech-to-text. They are listed so the audit can tell a known gap
-	 * apart from a model that was simply forgotten.
+	 * These are operation types the plugin does not implement yet — reranking,
+	 * speech-to-text, and decision models. They are listed so the audit can tell
+	 * a known gap apart from a model that was simply forgotten.
 	 *
 	 * @var list<string>
 	 */
@@ -80,6 +82,7 @@ final class ModelCatalogue {
 		'whisper-large-v3-turbo',
 		'cohere-transcribe-03-2026',
 		'cohere-transcribe-2.0',
+		'Clef-2',
 	);
 
 	/**

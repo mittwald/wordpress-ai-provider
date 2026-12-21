@@ -46,7 +46,7 @@ final class VisionTest extends IntegrationTestCase {
 		'Qwen3.6-35B-A3B-FP8',
 		'Qwen3.8-27B-NVFP4',
 		'Ministral-3-14B-Instruct-2512',
-		'DeepSeek-V4.1-Flash-1017',
+		'DeepSeek-V4.1-Flash-1214',
 		'Qwen4-35B-A3B-NVFP4',
 	);
 
@@ -117,10 +117,11 @@ final class VisionTest extends IntegrationTestCase {
 	}
 
 	/**
-	 * DeepSeek-V4.1-Flash-1017 reads an image.
+	 * DeepSeek-V4.1-Flash-1214 reads an image.
 	 *
-	 * Thinking is switched off via the documented `chat_template_kwargs` knob so
-	 * the small budget is not consumed by a reasoning block.
+	 * Thinking mode is on by default at reasoning depth `high`, so it is
+	 * switched off via the documented `chat_template_kwargs` knob to keep the
+	 * small budget from being consumed by a reasoning block.
 	 */
 	public function test_deepseek_v4_1_flash_can_read_an_image(): void {
 		$config = new ModelConfig();
@@ -131,7 +132,7 @@ final class VisionTest extends IntegrationTestCase {
 			)
 		);
 
-		$model = $this->model( 'DeepSeek-V4.1-Flash-1017', $config );
+		$model = $this->model( 'DeepSeek-V4.1-Flash-1214', $config );
 		$this->assertInstanceOf( MittwaldTextGenerationModel::class, $model );
 
 		$result = $model->generateTextResult(
@@ -147,7 +148,7 @@ final class VisionTest extends IntegrationTestCase {
 		$this->assertMatchesRegularExpression(
 			'/red|rot/',
 			$text,
-			'DeepSeek-V4.1-Flash-1017 should notice that the circle is red. Got: ' . $answer
+			'DeepSeek-V4.1-Flash-1214 should notice that the circle is red. Got: ' . $answer
 		);
 	}
 
