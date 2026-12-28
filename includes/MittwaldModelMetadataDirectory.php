@@ -175,7 +175,7 @@ class MittwaldModelMetadataDirectory extends AbstractOpenAiCompatibleModelMetada
 							$modelCaps    = $gptCapabilities;
 							$modelOptions = $gptOptions;
 							break;
-						case 'DeepSeek-V4.1-Flash-1017':
+						case 'DeepSeek-V4.1-Flash-1214':
 						case 'Ministral-3-14B-Instruct-2512':
 						case 'Qwen3.5-122B-A10B-FP8':
 						case 'Qwen3.6-35B-A3B-FP8':
@@ -196,6 +196,7 @@ class MittwaldModelMetadataDirectory extends AbstractOpenAiCompatibleModelMetada
 							$modelCaps    = $embeddingCapabilities;
 							$modelOptions = $embeddingOptions;
 							break;
+						case 'Clef-2':
 						case 'Qwen3-VL-Reranker-2B':
 							$modelCaps    = array();
 							$modelOptions = array();
